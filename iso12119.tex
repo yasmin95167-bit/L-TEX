@@ -1,0 +1,205 @@
+\documentclass[12pt,a4paper]{article}
+
+% incluyendo paquetes
+\usepackage{milibreria}
+\pgfplotsset{compat=1.18}
+\usepackage{etoolbox}
+
+% Redefinir el nombre de la bibliografía
+
+ 
+
+\newcommand{\dpsec}{Dirección de Proyección Social y Extensión Cultural}
+\newcommand{\genseg}{Genseg}
+\makeglossaries
+\newacronym{dpsec}{DPSEC}{Dirección de Proyección Social y Extensión Cultural}
+\newacronym{dr}{Dr.}{Doctor}  
+\newacronym{etc}{etc.}{et cetera}
+\newacronym{ieee}{IEEE}{Instituto de Ingenieros Eléctricos y Electrónicos}
+\newacronym{ers}{ERS}{especificación de requisitos software}
+
+\newacronym{tanh}{Tanh}{Tangente Hiperbólic}
+\newacronym{relu}{ReLU}{Rectified Linear Unit}
+\newacronym{lrelu}{LReLU}{Leaky Rectified Linear Unit}
+\newacronym{elu}{ELU}{Exponential Linear Uni}
+\newacronym{gelu}{GELU}{Gaussian Error Linear Unit}
+\newacronym{qa}{QA}{Quality Assurance}
+\newacronym{iec}{IEC}{International Electrotechnical Commission}
+\newacronym{iso}{ISO }{International Organization for Standardization}
+\newacronym{cpu}{CPU}{Unidad Central de Procesamiento}
+\newacronym{rfid}{RFID}{Radio-Frequency Identification}
+
+
+\graphicspath{{C:/Users/david/imagesppt}} %\incluye todos las imágenes de esa ruta
+%\graphicspath{{D:/proyectos_latex/7mo_semestre/gestion_redes/informe_de_redes/main/images}}
+\begin{document} % inicio  de documento 
+
+\renewcommand{\figurename}{Figura}
+\renewcommand{\contentsname}{Índice}
+
+%\include{caratula.tex} % incluyendo la caratula
+
+\include{caratulas/caratula2.tex}
+\newpage 
+
+
+\tableofcontents % índice automático
+\pagestyle{fancy} \mystyle \newpage % Aplicar el estilo de encabezado y pie de página
+
+\section{Introducción}
+La calidad del software es fundamental para garantizar que los sistemas informáticos cumplan con las expectativas de los usuarios y las organizaciones. La norma \gls{iso}/\gls{iec} 12119 define los requisitos que deben cumplir los productos de software, con el fin de asegurar su funcionalidad, fiabilidad, usabilidad, eficiencia, mantenibilidad y portabilidad.
+
+El propósito de esta investigación es analizar la norma \gls{iso}/\gls{iec} 12119, enfocándose en sus requisitos y aplicándolos al desarrollo de un sistema de gestión de inventarios para \textit{InvenTech}, una empresa dedicada a la distribución de productos electrónicos. Además, se realizarán propuestas de mejora para garantizar que el sistema sea confiable, eficiente y fácil de usar.
+
+\newpage
+
+\section{Definición de requisitos de calidad para software}
+Segun \shortciteA{iso12119} la \gls{iso}/\gls{iec} 12119 establece un conjunto de requisitos de calidad que un producto de software debe cumplir para ser considerado confiable y adecuado para su propósito. Estos requisitos están diseñados para asegurar que el software funcione correctamente en el entorno para el cual ha sido diseñado y que satisfaga las necesidades del usuario final.
+\\
+Los principales requisitos definidos por la norma son:
+\begin{itemize}
+    \item \textbf{Adecuación}: El software debe cumplir con las necesidades específicas para las que ha sido diseñado.
+    \item \textbf{Exactitud}: Los resultados que genera el software deben ser correctos y precisos.
+    \item \textbf{Interoperabilidad}: Capacidad del software para interactuar correctamente con otros sistemas.
+    \item \textbf{Madurez}: El software debe tener una baja frecuencia de fallos.
+    \item \textbf{Tolerancia a fallos}: El sistema debe ser capaz de continuar funcionando en caso de errores menores.
+    \item \textbf{Facilidad de uso}: El software debe ser fácil de aprender y de utilizar por los usuarios.
+    \item \textbf{Eficiencia en el uso de recursos}: El software debe optimizar el uso de recursos del sistema como memoria y CPU.
+    \item \textbf{Mantenibilidad}: Debe ser fácil de modificar y actualizar.
+    \item \textbf{Portabilidad}: Capacidad para ser transferido y adaptado a diferentes entornos y plataformas.
+\end{itemize}
+
+Estos requisitos son esenciales para garantizar que el software sea capaz de operar en un entorno empresarial exigente, como el de la gestión de inventarios en \textit{InvenTech}.
+
+\section{Categorías de calidad}
+Según \shortciteA{calidad} la \gls{iso}/\gls{iec} 12119, los requisitos de calidad para el software se agrupan en las siguietes Categorías.
+\subsection{Funcionalidad}
+La funcionalidad es uno de los aspectos más importantes en la calidad del software, ya que asegura que el software pueda cumplir con los objetivos y necesidades para los que ha sido creado. Esto incluye:
+\begin{itemize}
+    \item \textbf{Adecuación}: El software debe estar alineado con las necesidades del negocio.
+    \item \textbf{Exactitud}: Los resultados deben ser precisos y cumplir con los requerimientos operacionales.
+    \item \textbf{Interoperabilidad}: La capacidad del sistema para comunicarse con otros programas y plataformas es esencial en el contexto de un sistema de gestión de inventarios, especialmente si \textit{InvenTech} utiliza sistemas externos para la contabilidad o la cadena de suministro.
+\end{itemize}
+
+\subsection{Fiabilidad}
+La fiabilidad se refiere a la capacidad del software para operar bajo condiciones específicas y por un tiempo prolongado sin fallos. Los subaspectos incluyen:
+\begin{itemize}
+    \item \textbf{Madurez}: Un sistema maduro tiene pocos fallos y errores. Es crucial para evitar la pérdida de datos o la interrupción del servicio en \textit{InvenTech}.
+    \item \textbf{Tolerancia a fallos}: Si ocurren errores, el sistema debe poder manejar fallos menores sin interrumpir completamente su funcionamiento.
+\end{itemize}
+
+\subsection{Usabilidad}
+La usabilidad se enfoca en la facilidad con la que los usuarios pueden aprender y operar el software:
+\begin{itemize}
+    \item \textbf{Facilidad de aprendizaje}: El sistema debe ser fácil de entender para que los empleados de \textit{InvenTech} puedan aprender a utilizarlo sin una capacitación extensa.
+    \item \textbf{Eficiencia de uso}: Una vez aprendida, la interfaz debe permitir a los usuarios realizar sus tareas de manera rápida y eficaz.
+\end{itemize}
+
+\subsection{Eficiencia}
+La eficiencia se refiere a cómo el software utiliza los recursos del sistema:
+\begin{itemize}
+    \item \textbf{Comportamiento en tiempo}: El tiempo de respuesta del sistema debe ser óptimo para no retrasar las operaciones de gestión de inventarios.
+    \item \textbf{Uso de recursos}: El software debe usar la memoria, \gls{cpu} y otros recursos del sistema de manera eficiente para evitar sobrecargar el hardware.
+\end{itemize}
+
+\subsection{Mantenibilidad}
+La mantenibilidad es la facilidad con la que el software puede ser modificado para corregir errores o agregar nuevas funcionalidades. Incluye:
+\begin{itemize}
+    \item \textbf{Analizabilidad}: La capacidad para identificar rápidamente errores o áreas que necesitan mejora.
+    \item \textbf{Modificabilidad}: Facilidad para implementar cambios sin generar errores nuevos.
+\end{itemize}
+
+\subsection{Portabilidad}
+La portabilidad se refiere a la capacidad del software para ser trasladado a otros entornos o plataformas:
+\begin{itemize}
+    \item \textbf{Adaptabilidad}: El software debe poder funcionar en diferentes plataformas o configuraciones.
+    \item \textbf{Instalabilidad}: Debe ser fácil instalar el software en diferentes sistemas operativos.
+\end{itemize}
+
+\newpage
+
+\section{Importancia de cumplir con estas especificaciones en el contexto del software}
+Cumplir con las especificaciones de la norma \gls{iso}/\gls{iec} 12119 garantiza que el software sea funcional y eficiente en su uso diario \shortcite{importancia}. En el caso de \textit{InvenTech}, cumplir con estos requisitos es fundamental para asegurar que el sistema de gestión de inventarios:
+\begin{itemize}
+    \item Optimice el control de stock y minimice errores en el manejo de inventarios.
+    \item Se integre eficazmente con otros sistemas utilizados por la empresa.
+    \item Sea lo suficientemente robusto como para manejar grandes volúmenes de datos y operaciones continuas.
+    \item Proporcione una buena experiencia de usuario para los empleados encargados del inventario, reduciendo el tiempo dedicado a las tareas rutinarias.
+\end{itemize}
+
+Además, un sistema de calidad, basado en la norma \gls{iso}/\gls{iec} 12119, permitirá que la empresa mantenga su competitividad en el mercado al reducir el tiempo de inactividad y mejorar la precisión en la gestión de inventarios.
+
+\section{Análisis de Requisitos para el sistema de gestión de inventarios}
+Para el sistema de gestión de inventarios de \textit{InvenTech}, los requisitos de calidad más relevantes son:
+\begin{itemize}
+    \item \textbf{Exactitud}: El sistema debe ser capaz de proporcionar información precisa sobre el inventario.
+    \item \textbf{Interoperabilidad}: El sistema debe poder integrarse con plataformas de ventas y contabilidad.
+    \item \textbf{Madurez}: El software debe tener una baja tasa de fallos para evitar interrupciones en las operaciones.
+    \item \textbf{Facilidad de uso}: El sistema debe permitir a los empleados aprender rápidamente cómo operar el sistema.
+    \item \textbf{Comportamiento en tiempo}: Las consultas sobre el inventario deben ser rápidas para no demorar los procesos.
+    \item \textbf{Mantenibilidad}: El software debe ser fácil de actualizar para adaptarse a cambios en las necesidades del negocio.
+    \item \textbf{Portabilidad}: El sistema debe poder ser implementado en diferentes plataformas de hardware y software.
+\end{itemize}
+
+\newpage
+
+\section{Propuesta de Mejora}
+Para mejorar el sistema de gestión de inventarios basado en los principios de la norma \gls{iso}/\gls{iec} 12119, proponemos las siguientes mejoras:
+
+\subsection{Mejoras en la Funcionalidad}
+\begin{itemize}
+    \item Incorporar módulos adicionales para el seguimiento automatizado de inventarios en tiempo real, utilizando tecnología de escaneo de códigos de barras o \gls{rfid}.
+    \item Implementar un sistema de notificaciones que informe automáticamente a los usuarios cuando el stock esté por debajo de un nivel predeterminado.
+\end{itemize}
+
+\subsection{Mejoras en la Usabilidad}
+\begin{itemize}
+    \item Desarrollar una interfaz gráfica intuitiva que simplifique la navegación dentro del sistema.
+    \item Incluir tutoriales interactivos para nuevos usuarios y un sistema de ayuda en línea para resolver dudas rápidamente.
+\end{itemize}
+
+\subsection{Mejoras en la Eficiencia}
+\begin{itemize}
+    \item Optimizar el uso de memoria y \gls{cpu} para mejorar el rendimiento del sistema en entornos con recursos limitados.
+    \item Implementar consultas más rápidas mediante la optimización de índices en las bases de datos.
+\end{itemize}
+
+\subsection{Mejoras en la Mantenibilidad}
+\begin{itemize}
+    \item Introducir un sistema de monitoreo que detecte posibles errores en tiempo real, facilitando la identificación y resolución de problemas antes de que afecten al usuario final.
+    \item Crear una documentación técnica más detallada para facilitar futuras modificaciones.
+\end{itemize}
+
+\newpage
+
+\section{Conclusiones}
+La norma \gls{iso}/\gls{iec} 12119 ofrece un marco de trabajo robusto para garantizar la calidad del software, especialmente en sistemas críticos como el de gestión de inventarios para \textit{InvenTech}. Cumplir con estos requisitos asegura que el software sea adecuado para su propósito, fácil de usar, eficiente y fiable. Las mejoras propuestas en este informe se centran en maximizar la eficiencia operativa y la experiencia del usuario, asegurando que el sistema cumpla con los estándares de calidad internacionales.
+
+\section{Bibliografía}
+\begin{itemize}
+    \item ISO/IEC 12119:1994. Information technology — Software packages — Quality requirements and testing.
+    \item Sommerville, I. (2011). \textit{Software Engineering} (9th ed.). Pearson.
+    \item Pressman, R. S. (2014). \textit{Software Engineering: A Practitioner's Approach}. McGraw-Hill.
+    \item IEEE Standard for Software Quality Assurance Processes (IEEE Std 730-2014).
+\end{itemize}
+
+%\lstset{language=c++}
+%\lstinputlisting{D:/DPSEC/Proyecto/genseg-v01.0.0/genseg-nextjs/allCommits.txt}
+%\FloatBarrier
+%\begin{lstlisting}
+%    Author: davidefqon <davidlarotapilco@gmail.com>
+%\end{lstlisting}
+
+\newpage
+\renewcommand{\acronymname}{Abreviaciones} 
+\printglossaries
+
+\newpage
+\addtocounter{section}{1} % Incrementar el contador de secciones en 1
+\renewcommand{\refname}{\thesection \hspace{0.5em}  Referencias}
+
+\bibliographystyle{apacite}
+\bibliography{referencias.bib}
+
+
+\end{document}
